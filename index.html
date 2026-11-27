@@ -1,27 +1,51 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><title>حصن المسلم</title>
-<style>body{font-family:Tahoma;background:#e8f5e9;padding:12px}h1{text-align:center;color:#1b5e20}.box{background:white;border-radius:15px;padding:15px;margin:15px 0}.zikr{border:1px solid #ddd;padding:10px;margin:10px 0}.num{font-size:28px;color:#1b5e20}button{background:#2e7d32;color:white;border:none;padding:8px 18px;font-size:18px;border-radius:8px}button.r{background:#777}</style>
-<script>function add(id,max){var e=document.getElementById(id);var n=parseInt(e.innerText)+1;if(n>=max){e.innerText=max+" ✅ خلصت"}else e.innerText=n}function reset(id){document.getElementById(id).innerText="0"}</script>
-</head><body>
-<h1>🕌 حصن المسلم - كل ذكر له عداد</h1>
-<div class="box"><h2>🌅 أذكار الصباح</h2>
-<div class="zikr"><p>آية الكرسي</p>العدد: <span class="num" id="a1">0</span> / 1 <button onclick="add('a1',1)">اضغط</button> <button class="r" onclick="reset('a1')">تصفير</button></div>
-<div class="zikr"><p>قل هو الله أحد + الفلق + الناس</p>العدد: <span class="num" id="a2">0</span> / 3 <button onclick="add('a2',3)">اضغط</button> <button class="r" onclick="reset('a2')">تصفير</button></div>
-<div class="zikr"><p>سبحان الله وبحمده</p>العدد: <span class="num" id="a3">0</span> / 100 <button onclick="add('a3',100)">سبحان الله وبحمده</button> <button class="r" onclick="reset('a3')">تصفير</button></div>
-<div class="zikr"><p>أستغفر الله</p>العدد: <span class="num" id="a4">0</span> / 100 <button onclick="add('a4',100)">أستغفر الله</button> <button class="r" onclick="reset('a4')">تصفير</button></div>
-</div>
-<div class="box"><h2>🌙 أذكار المساء</h2>
-<div class="zikr"><p>أعوذ بكلمات الله التامات من شر ما خلق</p>العدد: <span class="num" id="b1">0</span> / 3 <button onclick="add('b1',3)">اضغط</button> <button class="r" onclick="reset('b1')">تصفير</button></div>
-<div class="zikr"><p>بسم الله الذي لا يضر مع اسمه شيء</p>العدد: <span class="num" id="b2">0</span> / 3 <button onclick="add('b2',3)">اضغط</button> <button class="r" onclick="reset('b2')">تصفير</button></div>
-<div class="zikr"><p>سبحان الله وبحمده</p>العدد: <span class="num" id="b3">0</span> / 100 <button onclick="add('b3',100)">سبحان الله وبحمده</button> <button class="r" onclick="reset('b3')">تصفير</button></div>
-</div>
-<div class="box"><h2>🕌 بعد الصلاة</h2>
-<div class="zikr"><p>سبحان الله</p>العدد: <span class="num" id="c1">0</span> / 33 <button onclick="add('c1',33)">سبحان الله</button> <button class="r" onclick="reset('c1')">تصفير</button></div>
-<div class="zikr"><p>الحمد لله</p>العدد: <span class="num" id="c2">0</span> / 33 <button onclick="add('c2',33)">الحمد لله</button> <button class="r" onclick="reset('c2')">تصفير</button></div>
-<div class="zikr"><p>الله أكبر</p>العدد: <span class="num" id="c3">0</span> / 33 <button onclick="add('c3',33)">الله أكبر</button> <button class="r" onclick="reset('c3')">تصفير</button></div>
-</div>
-<div class="box"><h2>😴 النوم</h2>
-<div class="zikr"><p>باسمك اللهم أموت وأحيا</p>العدد: <span class="num" id="d1">0</span> / 1 <button onclick="add('d1',1)">اضغط</button> <button class="r" onclick="reset('d1')">تصفير</button></div>
-</div>
-</body></html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حصن المسلم - لا تنسونا من خالص الدعاء</title>
+<style>
+body{font-family:Arial;background:#f5f0e1;margin:0;padding:10px;color:#222}
+.dark{background:#111;color:#fff}
+header{text-align:center;background:linear-gradient(#0b6e4f,#d4af37);color:#fff;padding:20px;border-radius:15px}
+header img{width:100%;max-width:500px;border-radius:15px}
+h2{background:#0b6e4f;color:#fff;padding:10px;border-radius:10px;text-align:center}
+.card{background:#fff;padding:15px;margin:10px 0;border-radius:12px}
+.dark .card{background:#222;color:#fff}
+button{padding:10px 15px;border:none;border-radius:10px;cursor:pointer;font-size:16px}
+.green{background:#0b6e4f;color:#fff}
+.gold{background:#d4af37;color:#000}
+.gray{background:#999;color:#fff}
+#tasbih{font-size:50px;text-align:center}
+footer{text-align:center;padding:20px;font-size:20px;font-weight:bold;color:#0b6e4f}
+</style>
+</head>
+<body id="body">
+<header>
+<img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=800">
+<h1>🕌 حصن المسلم</h1>
+<p>كل ذكر له عداد</p>
+<button class="gold" onclick="document.getElementById('body').classList.toggle('dark')">🌙 وضع ليلي / نهاري</button>
+</header>
+<h2>📿 عداد التسبيح</h2>
+<div class="card"><div id="tasbih">0</div><center><button class="green" onclick="t++;document.getElementById('tasbih').innerText=t">سبحان الله - اضغط</button> <button class="gray" onclick="t=0;document.getElementById('tasbih').innerText=0">تصفير</button></center></div>
+<script>let t=0;</script>
+<h2>🌞 أذكار الصباح</h2>
+<div class="card">آية الكرسي</div>
+<div class="card">قل هو الله أحد + الفلق + الناس (3 مرات)</div>
+<div class="card">سبحان الله وبحمده (100 مرة)</div>
+<h2>🌙 أذكار المساء</h2>
+<div class="card">أعوذ بكلمات الله التامات (3 مرات)</div>
+<div class="card">بسم الله الذي لا يضر مع اسمه شيء (3 مرات)</div>
+<h2>🕌 بعد الصلاة</h2>
+<div class="card">سبحان الله (33) - الحمد لله (33) - الله أكبر (33)</div>
+<h2>😴 أذكار النوم</h2>
+<div class="card">باسمك اللهم أموت وأحيا</div>
+<div class="card">آية الكرسي + المعوذات</div>
+<h2>🍽️ بعد الأكل</h2>
+<div class="card">الحمد لله الذي أطعمني هذا ورزقنيه</div>
+<h2>🤲 دعاء اليوم</h2>
+<div class="card">اللهم إنك عفو تحب العفو فاعف عنا</div>
+<footer>لا تنسونا من خالص الدعاء 🤲<br>حصن المسلم</footer>
+</body>
+</html>
